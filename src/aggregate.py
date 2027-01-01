@@ -20,7 +20,11 @@ class Stats:
     all_time_language_stats: List[LanguageStats]
     yearly_language_stats: List[YearlyLanguageStats]
 
-def aggregate_language_stats_by_year(commit_languages):
+def calculate_percentage(additions, total_additions):
+    # The total is zero when all of the commits only removed lines
+    return Decimal((additions / total_additions) * 100) if total_additions else Decimal(0)
+
+def aggregate_language_stats_by_year(commit_languages, descending_years=False):
     yearly_language_additions = defaultdict(lambda: defaultdict(int))
 
     # Aggregate additions by year and language
@@ -35,7 +39,7 @@ def aggregate_language_stats_by_year(commit_languages):
             LanguageStats(
                 language=lang,
                 additions=additions,
-                percentage=Decimal((additions / total_additions) * 100)
+                percentage=calculate_percentage(additions, total_additions)
             )
             for lang, additions in languages.items()
         ]
@@ -45,7 +49,7 @@ def aggregate_language_stats_by_year(commit_languages):
         yearly_language_stats.append(YearlyLanguageStats(year, total_additions, language_stats))
 
     # Sort yearly stats by year
-    yearly_language_stats.sort(key=lambda x: x.year)
+    yearly_language_stats.sort(key=lambda x: x.year, reverse=descending_years)
 
     return yearly_language_stats
 
@@ -62,14 +66,14 @@ def aggregate_all_time_language_stats(commit_languages):
     total_additions = sum(commit.additions for commit in commit_languages)
     
     for stat in all_time_language_stats:
-        stat.percentage = Decimal((stat.additions / total_additions) * 100)
+        stat.percentage = calculate_percentage(stat.additions, total_additions)
 
     all_time_language_stats.sort(key=lambda x: x.percentage, reverse=True)
 
     return all_time_language_stats
 
-def aggregate_stats(commit_languages):
+def aggregate_stats(commit_languages, descending_years=False):
     all_time_language_stats = aggregate_all_time_language_stats(commit_languages)
-    yearly_language_stats = aggregate_language_stats_by_year(commit_languages)
+    yearly_language_stats = aggregate_language_stats_by_year(commit_languages, descending_years)
 
     return Stats(all_time_language_stats=all_time_language_stats, yearly_language_stats=yearly_language_stats)

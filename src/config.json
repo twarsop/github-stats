@@ -1,18 +1,58 @@
 {
+    "additional_authors":
+    [
+        "claude",
+        "noreply@anthropic.com",
+        "agent-team@localhost"
+    ],
+    "paths_to_ignore":
+    [
+        "wwwroot/lib",
+        "node_modules",
+        "bower_components",
+        "vendor",
+        "venv",
+        ".venv",
+        "site-packages",
+        "*.dist-info",
+        "__pycache__",
+        "lambdas/prod/zips",
+        "bin/Debug",
+        "bin/Release",
+        "obj",
+        ".vs",
+        ".claude/worktrees",
+        "build",
+        "dist",
+        "*.min.js",
+        "*.min.css"
+    ],
+    "paths_to_ignore_by_repository":
+    {
+        "football-data": ["lambdas/local/output"],
+        "stock-experiments": ["experiment-001/experiment-001.ipynb"]
+    },
     "file_extensions_to_languages": 
     {
+        "bin/agent-team": "Python",
         "cs": "C#",
         "cshtml": "CSHTML",
         "css": "CSS",
         "Dockerfile": "Dockerfile",
+        "Dockerfile-local": "Dockerfile",
         "html": "HTML",
         "ipynb": "Jupyter Notebook",
+        "j2": "Jinja",
         "js": "JS",
         "Makefile": "Makefile",
         "md": "Markdown",
+        "MD": "Markdown",
         "py": "Python",
+        "sh": "Shell",
         "sql": "SQL",
-        "yml": "YML"
+        "toml": "TOML",
+        "yml": "YML",
+        "yaml": "YML"
     },
     "file_extensions_to_ignore": 
     [
@@ -32,7 +72,9 @@
         "csproj",
         "cmd",
         "cnf",
+        "config",
         "csh",
+        "csv",
         "db",
         "db-shm",
         "db-wal",
@@ -57,6 +99,7 @@
         "exe",
         "fish",
         "gitkeep",
+        "gitattributes",
         "gitignore",
         "gz",
         "h",
@@ -64,7 +107,6 @@
         "obj",
         "ico",
         "Identifier",
-        "j2",
         "jpg",
         "json",
         "lambdas/build/get_raw_fixtures_and_parse_json/bin/normalizer",
@@ -85,8 +127,8 @@
         "pyc",
         "pyi",
         "rst",
-        "sh",
         "sln",
+        "slnx",
         "so",
         "src/wwwroot/lib/bootstrap/LICENSE",
         "suo",
@@ -97,6 +139,7 @@
         "typed",
         "user",
         "v2",
+        "VERSION",
         "venv/bin/activate",
         "venv/bin/chardetect",
         "venv/bin/dotenv",

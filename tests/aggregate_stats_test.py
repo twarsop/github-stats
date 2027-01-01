@@ -61,3 +61,19 @@ def test_aggregate_stats_multiple_commits_multiple_languages():
             assert expected_yearly_language_stats[i].language_stats[j].language == result.yearly_language_stats[i].language_stats[j].language
             assert expected_yearly_language_stats[i].language_stats[j].additions == result.yearly_language_stats[i].language_stats[j].additions
             assert math.isclose(expected_yearly_language_stats[i].language_stats[j].percentage, result.yearly_language_stats[i].language_stats[j].percentage, rel_tol=1e-3)
+
+
+def test_aggregate_stats_zero_additions_returns_zero_percentages():
+    stats = aggregate_stats([CommitLanguage(datetime="2021-01-01T00:00:00Z", language="Python", additions=0)])
+
+    assert stats.all_time_language_stats[0].percentage == 0
+    assert stats.yearly_language_stats[0].language_stats[0].percentage == 0
+
+def test_aggregate_stats_orders_years_ascending_unless_descending_requested():
+    commit_languages = [CommitLanguage(datetime=f"{year}-01-01T00:00:00Z", language="Python", additions=1) for year in (2021, 2023, 2022)]
+
+    ascending = aggregate_stats(commit_languages).yearly_language_stats
+    descending = aggregate_stats(commit_languages, descending_years=True).yearly_language_stats
+
+    assert [stats.year for stats in ascending] == [2021, 2022, 2023]
+    assert [stats.year for stats in descending] == [2023, 2022, 2021]
