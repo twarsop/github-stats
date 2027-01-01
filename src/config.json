@@ -27,11 +27,7 @@
         "*.min.js",
         "*.min.css"
     ],
-    "paths_to_ignore_by_repository":
-    {
-        "football-data": ["lambdas/local/output"],
-        "stock-experiments": ["experiment-001/experiment-001.ipynb"]
-    },
+    "paths_to_ignore_by_repository": {},
     "file_extensions_to_languages": 
     {
         "bin/agent-team": "Python",
@@ -57,15 +53,11 @@
     "file_extensions_to_ignore": 
     [
         "0/apphost",
-        "0/calendar-football",
         "1",
         "10",
         "12",
         "asm",
         "bin",
-        "build/lambdas/prod/zips/get_fixutres_html/bin/normalizer",
-        "build/lambdas/prod/zips/get_fixtures_html/bin/normalizer",
-        "build/lambdas/prod/zips/get_fixutres_html_og/bin/normalizer",
         "BuildWithSkipAnalyzers",
         "c",
         "cache",
@@ -109,8 +101,6 @@
         "Identifier",
         "jpg",
         "json",
-        "lambdas/build/get_raw_fixtures_and_parse_json/bin/normalizer",
-        "lambdas/prod/zips/get_fixutres_html/bin/normalizer",
         "lock",
         "log",
         "map",

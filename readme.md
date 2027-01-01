@@ -74,6 +74,16 @@ The file `src/config.json` contains some config for the main script. Namely:
 4. `paths_to_ignore`: files and folders to leave out in every repo, e.g. third-party libraries and build output
 5. `paths_to_ignore_by_repository`: the same, but only for the named repo, e.g. `"scaffss": ["examples"]`
 
+Anything you don't want to commit, such as the names of private repos, can go in an optional `src/config.local.json` file, which git ignores. It has the same format as `src/config.json` but only needs the settings you want to add to, and its entries are combined with the ones in `src/config.json`, e.g.
+
+```
+{
+    "paths_to_ignore_by_repository": {
+        "my-private-repo": ["some/folder"]
+    }
+}
+```
+
 Ignored paths match anywhere in a file's path, ignoring case. They match whole names, so `lib` doesn't match `library`, and `*` can be used as a wildcard within a name, e.g. `*.min.js` or `tasks/*/input`.
 
 Merge commits are never counted, because they repeat the additions of the commits being merged.

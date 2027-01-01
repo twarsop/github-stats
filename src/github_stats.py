@@ -1,5 +1,6 @@
 from aggregate import aggregate_stats
 import argparse
+from config import load_config
 from github_repository import get_commit_filenames, GitHubApiError
 from map import map_filenames_to_languages
 import json
@@ -15,9 +16,7 @@ if __name__ == "__main__":
     parser.add_argument("-d", "--descending_years", action="store_true", help="order the yearly stats with the most recent year first")
     args = parser.parse_args()
 
-    config = None
-    with open("config.json", "r") as file:
-        config = json.load(file)
+    config = load_config()
 
     if config:
         try:
