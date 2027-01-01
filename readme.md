@@ -70,6 +70,13 @@ A python script for calculating stats about the languages committed in github re
 The file `src/config.json` contains some config for the main script. Namely:
 1. `file_extensions_to_languages`: a dictionary of file extensions to languages, e.g. `"cs": "C#"`
 2. `file_extensions_to_ignore`: file extensions that appear in this array will not be included in the aggregated stats returned by the script
+3. `additional_authors`: commits by the `github_username` passed to the script are always counted, commits by anyone else are only counted if their GitHub username or commit email is in this array. Remove the Claude entries to leave out commits authored by Claude. Commits you authored with Claude as a co-author count as yours either way
+4. `paths_to_ignore`: files and folders to leave out in every repo, e.g. third-party libraries and build output
+5. `paths_to_ignore_by_repository`: the same, but only for the named repo, e.g. `"scaffss": ["examples"]`
+
+Ignored paths match anywhere in a file's path, ignoring case. They match whole names, so `lib` doesn't match `library`, and `*` can be used as a wildcard within a name, e.g. `*.min.js` or `tasks/*/input`.
+
+Merge commits are never counted, because they repeat the additions of the commits being merged.
 
 ## Running Locally
 
@@ -88,8 +95,17 @@ The main entry point for the code is the `src/github_stats.py` script which has 
 2. `commits_since_date` (`-s`) (required)
 3. `commits_until_date` (`-t`) (required)
 4. `file_output` (`-f`) (optional)
+5. `descending_years` (`-d`) (optional): order the yearly stats with the most recent year first, instead of the oldest first
 
 There is included in the root of this repo a `Makefile` which contains a `run` receipe that will: set the env variable from `.env` and execute `src/github_stats.py` with the arguments predfined. But if you are using this `Makefile` from this repo you will need to update the arguments provided to the script as it will currently have my arguments set.
+
+### Rate Limits and Caching
+
+GitHub allows 60 requests an hour without a token and 5,000 with one, and the script makes at least one request per commit. To stay within this:
+1. The files changed in each commit are cached in `.cache/`, so each commit is only fetched once. It is safe to delete this folder, the next run will just be slower
+2. If a rate limit is hit then the script waits until GitHub allows requests again and carries on
+3. If the token can't read one of the repos then that repo is skipped and a warning is printed
+4. If a request fails for any other reason the script stops with an error instead of returning incomplete stats. Commits fetched so far stay in the cache
 
 ### `pipenv`
 
@@ -113,6 +129,8 @@ make run
 ```
 
 (Only need to execute `pipenv shell` if it's not already activated)
+
+While it runs, a status bar shows the percentage complete and what the script is currently doing. There are two steps, each going from 0 to 100%: listing the commits in each repo, then reading the files changed in each commit.
 
 ### Run the Unit Tests
 
